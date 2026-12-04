@@ -383,6 +383,10 @@ def leaflet(streets, parcels, mains, valves, hyd, prim, fuses, xf, sub, tx, iso,
     m.get_root().html.add_child(folium.Element(MAP_CHROME))
     m.save(WEB / "index.html")
     _brand_saved_map(WEB / "index.html")
+    # Folium inlines every layer. Pull that GeoJSON into map-data/ and mirror
+    # the page to docs/map.html, which GitHub Pages serves.
+    from .slim_map import publish_map
+    publish_map(WEB / "index.html", WEB.parent / "docs" / "map.html")
 
 
 if __name__ == "__main__":
